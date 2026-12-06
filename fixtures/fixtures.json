@@ -1,0 +1,124 @@
+[
+{
+  "model": "users.myuser",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$ikKJJdRqxiFyDarHlaSZss$d4KUNROEfp1Y9OvgI0H+nqf4++NjRjaIvWRwjVWhb7s=",
+    "last_login": "2026-12-06T10:50:53.207Z",
+    "is_superuser": true,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-06T10:47:32.091Z",
+    "email": "admin@admin.com",
+    "name": "Админ",
+    "surname": "Админов",
+    "avatar": "avatars/admin_avatar.png",
+    "phone": "+78005553535",
+    "github_url": "https://github.com/timih18/",
+    "about": "Главный по сайту.",
+    "groups": [],
+    "user_permissions": [],
+    "favorites": [
+      3
+    ]
+  }
+},
+{
+  "model": "users.myuser",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$iTviTkyg1uxyauL57YarxS$t4M1k0oZSalgO/WyUPkP258x2Lm77gv9c9RrXLeRArg=",
+    "last_login": "2026-12-06T10:51:19.736Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-06T10:48:54.000Z",
+    "email": "ivan@ivan.com",
+    "name": "Иван",
+    "surname": "Иванов",
+    "avatar": "avatars/ivan_avatar.png",
+    "phone": "+79997777777",
+    "github_url": "https://github.com/torvalds/",
+    "about": "Профиль Ивана.",
+    "groups": [],
+    "user_permissions": [],
+    "favorites": [
+      3
+    ]
+  }
+},
+{
+  "model": "users.myuser",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$zXb9B70P0duZqm7w2lMkJk$c3Vo/JpaThmqXgW81BBcn7IT8bMIkyMkAxn4TAQgB/8=",
+    "last_login": "2026-12-06T10:49:57.815Z",
+    "is_superuser": false,
+    "first_name": "",
+    "last_name": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-06T10:49:57.660Z",
+    "email": "petr@petr.com",
+    "name": "Петр",
+    "surname": "Петров",
+    "avatar": "avatars/petr_avatar.png",
+    "phone": null,
+    "github_url": null,
+    "about": null,
+    "groups": [],
+    "user_permissions": [],
+    "favorites": [
+      2
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 1,
+  "fields": {
+    "name": "Линукс",
+    "description": "Linux kernel source tree",
+    "owner": 1,
+    "created_at": "2026-12-06T10:48:34.221Z",
+    "github_url": "https://github.com/torvalds/linux",
+    "status": "open",
+    "participants": [
+      3,
+      2
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 2,
+  "fields": {
+    "name": "Python",
+    "description": "The Python programming language",
+    "owner": 2,
+    "created_at": "2026-12-06T10:49:36.355Z",
+    "github_url": "https://github.com/python/cpython",
+    "status": "closed",
+    "participants": [
+      1
+    ]
+  }
+},
+{
+  "model": "projects.project",
+  "pk": 3,
+  "fields": {
+    "name": "Проект Ивана",
+    "description": "Описание проекта Петра",
+    "owner": 3,
+    "created_at": "2026-12-06T10:50:23.824Z",
+    "github_url": "https://github.com/timih18/team-finder-ad",
+    "status": "open",
+    "participants": []
+  }
+}
+]

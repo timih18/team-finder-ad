@@ -38,15 +38,18 @@
     const participateBtn = document.getElementById("participate-btn");
     const participantsList = document.getElementById("participants-list");
     const participantsCount = document.getElementById("participants-count");
+
     if (participateBtn && participantsList && participantsCount) {
       const userId = participateBtn.dataset.userId || null;
       const projectId = participateBtn.dataset.project;
       const userName = participateBtn.dataset.userName || "";
       const userAvatar = participateBtn.dataset.userAvatar || "";
 
-      participateBtn.addEventListener("click", function(e) {
+      participateBtn.addEventListener("click", function (e) {
         e.preventDefault();
         if (!projectId) return;
+
+        participateBtn.disabled = true;
 
         fetch(`/projects/${projectId}/toggle-participate/`, {
           method: "POST",
@@ -56,57 +59,63 @@
           },
           body: JSON.stringify({})
         })
-        .then(resp => resp.json())
-        .then(data => {
-          if (data.status !== "ok") {
-            if (window.toast) window.toast("Ошибка при изменении участия", { type: 'error' });
-            else alert("Ошибка при изменении участия");
-            return;
-          }
-
-          if (data.participant) {
-            participateBtn.textContent = "Отказаться от участия";
-
-            const noParticipants = document.getElementById("no-participants");
-            if (noParticipants) noParticipants.remove();
-
-            const a = document.createElement("a");
-            a.href = `/users/${userId}`;
-            a.id = `participant-${userId}`;
-            a.innerHTML = `
-              <div class="participant-item">
-                <img src="${userAvatar}" alt="Аватар" class="participant-avatar">
-                <div class="participant-info">
-                  <span class="participant-name">${userName}</span>
-                  <span class="participant-role">Участник</span>
-                </div>
-              </div>
-            `;
-            participantsList.appendChild(a);
-
-            participantsCount.textContent = parseInt(participantsCount.textContent) + 1;
-
-          } else {
-            participateBtn.textContent = "Участвовать";
-
-            const el = document.getElementById(`participant-${userId}`);
-            if (el) el.remove();
-
-            const newCount = parseInt(participantsCount.textContent) - 1;
-            participantsCount.textContent = newCount;
-
-            if (newCount === 0) {
-              const p = document.createElement("p");
-              p.id = "no-participants";
-              p.textContent = "Пока нет участников";
-              participantsList.appendChild(p);
+          .then(resp => resp.json().then(data => ({ ok: resp.ok, data })))
+          .then(({ ok, data }) => {
+            if (!ok || data.status !== "ok") {
+              const msg = data.message || "Ошибка при изменении участия";
+              if (window.toast) window.toast(msg, { type: 'error' });
+              else alert(msg);
+              return;
             }
-          }
-        })
-        .catch(err => {
-          console.error("Ошибка запроса:", err);
-          if (window.toast) window.toast("Ошибка сети", { type: 'error' });
-        });
+
+            // Обновляем счётчик из ответа сервера — это надёжнее
+            participantsCount.textContent = data.participants_count;
+
+            if (data.participant) {
+              // Пользователь вступил
+              participateBtn.textContent = "Отказаться от участия";
+
+              const noParticipants = document.getElementById("no-participants");
+              if (noParticipants) noParticipants.remove();
+
+              // Не дублируем, если вдруг уже есть
+              if (!document.getElementById(`participant-${userId}`)) {
+                const a = document.createElement("a");
+                a.href = `/users/${userId}`;
+                a.id = `participant-${userId}`;
+                a.innerHTML = `
+                  <div class="participant-item">
+                    <img src="${userAvatar}" alt="Аватар" class="participant-avatar">
+                    <div class="participant-info">
+                      <span class="participant-name">${userName}</span>
+                      <span class="participant-role">Участник</span>
+                    </div>
+                  </div>
+                `;
+                participantsList.appendChild(a);
+              }
+            } else {
+              // Пользователь вышел
+              participateBtn.textContent = "Участвовать";
+
+              const el = document.getElementById(`participant-${userId}`);
+              if (el) el.remove();
+
+              if (data.participants_count === 0) {
+                const p = document.createElement("p");
+                p.id = "no-participants";
+                p.textContent = "Пока нет участников";
+                participantsList.appendChild(p);
+              }
+            }
+          })
+          .catch(err => {
+            console.error("Ошибка запроса:", err);
+            if (window.toast) window.toast("Ошибка сети", { type: 'error' });
+          })
+          .finally(() => {
+            participateBtn.disabled = false;
+          });
       });
     }
   });
